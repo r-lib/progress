@@ -50,14 +50,15 @@ for (i in 1:100) {
 [==========================================================-------------]  81%
 ```
 
-The progress bar is displayed after the first `tick` command.
+The progress bar is displayed after the first `tick` command and after
+`show_after` seconds have elapsed (0.2 by default).
 This might not be desirable for long computations, because
-nothing is shown before the first tick. It is good practice to
-call `tick(0)` at the beginning of the computation or download,
-which shows the progress bar immediately.
+nothing is shown before the first tick or before `show_after` seconds.
+To show the progress bar immediately at the beginning of a computation
+or download, set `show_after = 0` and call `tick(0)`:
 
 ```r
-pb <- progress_bar$new(total = 100)
+pb <- progress_bar$new(total = 100, show_after = 0)
 f <- function() {
   pb$tick(0)
   Sys.sleep(3)
@@ -119,7 +120,9 @@ With number of number of ticks/total:
 
 ```r
 total <- 1000
-pb <- progress_bar$new(format = "[:bar] :current/:total (:percent)", total = total)
+pb <- progress_bar$new(
+  format = "[:bar] :current/:total (:percent)",
+  total = total, show_after = 0)
 f <- function() {
   pb$tick(0)
   Sys.sleep(3)
